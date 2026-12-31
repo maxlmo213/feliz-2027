@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#501d2d">
+<title>31 días pensando en vos ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;padding:14px;
+ background:radial-gradient(ellipse at top,#57313a,#1e1217 75%);
+ display:flex;align-items:center;justify-content:center;
+ font-family:Georgia,'Times New Roman',serif;
+}
+.wrapper{width:100%;max-width:460px}
+.book{
+ position:relative;width:100%;height:min(760px,82dvh);
+ min-height:560px;perspective:1800px;
+}
+.page{
+ position:absolute;inset:0;overflow-y:auto;
+ padding:30px 24px 25px;
+ background:#f5ead8;color:#392c29;
+ border-radius:4px 13px 13px 4px;
+ border-left:7px solid #dfcbb0;
+ box-shadow:0 12px 35px #0008;
+ transform-origin:left center;
+ transition:transform .85s cubic-bezier(.2,.7,.2,1);
+ backface-visibility:hidden;
+}
+.page.flipped{transform:rotateY(-180deg)}
+.cover{
+ background:linear-gradient(145deg,#78364a,#351522);
+ color:#f9ead9;border:2px solid #b88d70;
+ display:flex;flex-direction:column;align-items:center;
+ justify-content:center;text-align:center;padding:30px;
+}
+.eyebrow{font:11px Arial,sans-serif;letter-spacing:3px}
+.cover h1{font-size:clamp(38px,10vw,51px);line-height:1.08;margin:20px 0}
+.cover p{line-height:1.7}
+.ornament{font-size:29px;margin:12px}
+.heart{font-size:38px;margin:12px}
+.spotify{
+ display:inline-flex;flex-direction:column;gap:6px;
+ padding:13px 23px;margin:14px 0;
+ border:1px solid #d8b496;border-radius:30px;
+ text-decoration:none;color:#fff0df;
+ font:12px Arial,sans-serif;letter-spacing:1px;
+}
+.spotify span{font:14px Georgia,serif;letter-spacing:0}
+.inside{min-height:100%;display:flex;flex-direction:column}
+.meta{font:11px Arial,sans-serif;letter-spacing:2px;color:#98735e}
+h2{font-size:27px;color:#682b40;margin:13px 0 7px}
+.mood{font-size:13px;color:#987866;font-style:italic;margin-bottom:20px}
+.entry{font-size:16px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.quote{
+ margin-top:auto;padding:18px 10px 10px;
+ border-top:1px solid #cdb69a;text-align:center;
+ color:#71364a;font-style:italic;font-size:15px;line-height:1.6
+}
+.quote b{display:block;font:10px Arial,sans-serif;letter-spacing:2px;margin-bottom:8px}
+.footer{text-align:center;color:#a58b73;font:10px Arial,sans-serif;margin-top:15px;letter-spacing:1px}
+.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:15px;color:#f6e9dc}
+.controls button{
+ border:1px solid #c39a83;background:#713248;color:white;
+ border-radius:25px;padding:12px 15px;font-size:13px
+}
+.controls button:disabled{opacity:.35}
+#counter{font:12px Arial,sans-serif;text-align:center}
+.hint{text-align:center;color:#d5c1b6;font:11px Arial,sans-serif;margin-top:12px}
+.photo-page{text-align:center}
+.photo-page img{width:100%;max-height:420px;object-fit:contain;margin:18px auto;border-radius:9px}
+.photo-caption{font-style:italic;color:#896c5a;line-height:1.6}
+.closing{
+ background:linear-gradient(145deg,#78364a,#351522);
+ color:#f9ead9;border:2px solid #b88d70;
+ display:flex;align-items:center;justify-content:center;text-align:center
+}
+.closing h2{color:#fff0df;font-size:34px;line-height:1.35}
+.closing p{line-height:1.8}
+@media(max-width:390px){
+ body{padding:9px}
+ .book{height:82dvh;min-height:530px}
+ .page{padding:25px 19px 20px}
+ .entry{font-size:14px;line-height:1.7}
+ h2{font-size:24px}
+ .controls button{padding:11px 12px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="wrapper">
+<div class="book" id="book">
+
+<section class="page cover">
+ <div class="eyebrow">UN NUEVO AÑO · 2027</div>
+ <div class="ornament">✦ ❦ ✦</div>
+ <h1>¡Feliz año<br>nuevo, Pía!</h1>
+ <p style="font-size:20px">31 días pensando en vos</p>
+ <p>Para el amor de mi vida ❤️</p>
+ <div class="heart">♥</div>
+ <p style="font-style:italic">Con la esperanza de volver a encontrarnos.</p>
+ <a class="spotify"
+ href="https://open.spotify.com/search/El%20Colmo%20Babas%C3%B3nicos"
+ target="_blank" rel="noopener">
+  ▶ ESCUCHAR EN SPOTIFY
+  <span>El Colmo · Babasónicos</span>
+ </a>
+ <div class="eyebrow">DICIEMBRE · 2026</div>
+</section>
+
+<div id="entries"></div>
+
+<script>
+const data = [
+["01/12/2026","El último mes del año","Nostalgia",
+"Hoy 1 de diciembre, arranca este libro sobre lo que me va pasando en el mes, ya paso noviembre, el primer noviembre sin vos, te deje de seguir de todos lados, por ansiedad y por muchas cosas, te pido perdón si no te lo dije, igual me volviste a stalkear, la verdad re tonta, pero bueno, te extraño, mañana es el cumpleaños de mi papa, y dijiste que lo ibas a saludar, la verdad no hace falta, igual creo que no lo vas a saludar, bueno este día te pensé también, va siempre te pienso pero bueno, espero que hayas tenido un buen día.",
+"Hay meses que terminan, pero hay personas que siguen estando en cada pensamiento."],
+["02/12/2026","Tan cerca","Triste",
+"Hoy termina el dia 2 la verdad, salio campeon boca, me fui al gimnasio volvi y pense que no lo habias saludado a mi papa, me entere que estuviste aca en el barrio, agarre la bici y fui a la plaza donde nos veiamos, a tomar mates solito, yo me imagino que esa es una manera de por lo menos sentir que estoy con vos o por lo menos recordarte ns, volvi a mi casa y si habias saludado a mi papa, y me conto que te cruzo y te saludo, y me llenaron de preguntas, qsy te extraño, salio campeon boca y pasamos por la calle de tu papa, ahi toque con mas fuerza la corneta asdjdsaj, estas en todos lados niña.",
+"Fui a nuestra plaza a tomar mate solo, pero los recuerdos hicieron que por un ratito no lo estuviera tanto."],
+["03/12/2026","Perdón por molestarte","Ansioso y feliz",
+"Bueno hoy 3 de diciembre me gano la ansiedad entera de decirte te amo, me respondiste y te termine explicando el porque te deje de seguir, estuvimos hablando te jodi por lo de mp re tonta sos, sacaba un prestamo y despues me contaste que se cayo un vino SAJDASDJJSAD, re mala suerte, me preguntaste y tu q onda, la verdad no lo espere, gracias por preguntar, me gusta saber algo de vos, como te esta yendo, aun que contestas medio complicada, igual lo entiendo y te amo mucho.",
+"A veces la ansiedad habla primero; alcanza con un mensaje tuyo para que el día cambie por completo."],
+["04/12/2026","Hablarte","Un poco de todo",
+"Hoy 4 de diciembre seguimos hablando, la verdad noto que no queres hablar conmigo, se me complica un poquito, pero no pasa nada, remo en mar de cemento SDJSADJSADJ, no pasa nada entendible total, arranque lo de la facultad y te conté lo del campus la evaluación esta tonta, y estuvimos hablando de lo que paso con lo del grupo de telegram que turbio, pero bueno espero que hayas tenido un buen dia aun que capaz te moleste un toque hablar conmigo perdon.",
+"Hay conversaciones que cuestan, pero incluso en ellas sigo agradeciendo saber un poquito de vos."],
+["05/12/2026","Cantando ando","Triste",
+"Hoy 5 de diciembre seguimos hablando, fui a la finca esa con mi nuevos amigos de 50 para arriba DJADSAJS, que hacia el loco ahi, te conte lo q estaba haciendo, te mande foto de la pile, el campari y la jeep, como te va a gustar el campari, la verdad aca te extrañe mas que nunca, en la vuelta en auto eran 30 minutos estaba con el celu apagado y te pense mas que nunca, casi se me salen unas lagrimas, hablamos hasta donde pude porque me dejaste de responder, pero bueno esta bien no pasa nada me dijiste que estaba lindo, no paro de pensar en vos.",
+"Treinta minutos de camino, el celular apagado y vos apareciendo en cada pensamiento."],
+["06/12/2026","Nos vimos","Enojado y feliz",
+"Bueno hoy nos vimos, estuvimos discutiendo en la madrugada, qsy te queria ver, no se pudo, pero nos vimos en la tarde, nos juntamos re tarde, pero por lo menos nos vimos, pasamos por todo jodimos, jugamos, aun que nos olvidamos de jugar DSAJDAS, la pase bien, la verdad si quiero todo con vos, y vos no sabes que queres, y lo entiendo, encima me diste plata para la sube DSJAJA, que pobre que es tu ex, muchas gracias por eso y por compartir un momento conmigo, te amo.",
+"No sé qué será de nosotros, pero hoy volver a compartir un rato con vos me hizo bien."],
+["07/12/2026","Dar un espacio","Un poco de todo",
+"Hoy me hablaste y creo q me mate solo, DSAJDAJ pero bueno, me vi con vos y perdio boca, que mufa que sos colorada, no pasa nada por lo menos me vi con vos ayer, la verdad te invite al cine el 18 no me respondiste mas y esta bien, la verdad te pienso todo el tiempo, relojeo el chat para ver si algún día me vas a escribir, pero bueno ns, encima me dan ganas de escribirte todo el tiempo y me dijiste dar un espacio, perdon soy muy testarudo, pero es que me dan unas ganas de saber como estas, todos los dias, encima que te sueño cada 2 por 3, te extraño colorada mufa.",
+"Quisiera preguntarte todos los días cómo estás; también estoy aprendiendo que quererte es respetar tus tiempos."],
+["08/12/2026","Intentando despejarme","Nostálgico, triste y feliz",
+"Hoy fui al dique a distraerme un toque llovio mucho, te pense todo el dia, me acorde cuando nos levantamos y tomamos mate que fue un dia nublado, hicimos de todo jugamos, tomamos mate y fue lo de las media con iman, fui a despejarme no queria hablar de vos, pero termine hablando, lleve nuestro poncho te pido perdon SAJDDJAD, igual me sente yo no mas, pienso mucho en vos.",
+"Fui a despejar la cabeza y llevé nuestro poncho: parece que algunos recuerdos siempre encuentran la manera de acompañarme."],
+["09/12/2026","Te soñé","Un poco de todo",
+"Hoy 9 de diciembre te soñe 2 veces, la primera soñe que me ibas a ver a jugar a la pelota, DAJDAJ literalmente en el sueño me quede wtf y me desperte, me volvi a dormir y soñe algo re triste asi que no lo voy a contar, fui al gimnasio y hice una tontera con la cancion que te mostre de anuel, me entere que mi papa te habia invitado a un asado, perdon yo te dije q te extrañan, te hable para confirmar solamente no dure nada, en no escribirte perdon, me es muy imposible que tengas buenas noches.",
+"Hasta cuando duermo aparecés; hay días en los que ni cerrar los ojos alcanza para dejar de extrañarte."],
+["10/12/2026","Coincidencias","feliz y triste",
+"hoy es 10 de diciembre estuvimos hablando todo el dia o un poquito, dio la coincidencia metiéndome a tus compartidos, que compartimos la canción de teen movich a la misma hora HAJSJD wtf re copiona, me contadte q estas re mal de peso, niña tenes q comer mas, aun que para mi sos hermosa como sos, hoy la pauli té nombro en una conversación rara, la verdad no logré escuchar bien, pero me volvi a hacer la cabeza y me puse re triste, qsy no te puedo soltar, no se con quien andaras, siento que no me terminas de decir la verdad igual no me debes una explicación, pero yo creo que la necesito, que tengas buenas noches perdon por ser tan molesto.",
+"La misma canción de Teen Beach Movie, compartida a la misma hora: una coincidencia chiquita que me alegró el día."]
+
+,
+["11/12/2026","Aunque te piense menos","Raro",
+"hoy te pense menos la verdad, pero siempre estas, trate de cambiar un poco mi playlist triste, no se nada de vos espero q estes bien, o no se la verdad te extraño todo el tiempo, es increíble como dudas de q te amo y que cambie, y q penses q voy a ser el mismo, igual esta bien yo genere eso y daría todo por cambiar ese pensamiento, te amo maria pia entendelo.",
+"Quizás hoy te pensé un poco menos, pero eso no significa que hayas dejado de estar en mí."],
+["12/12/2026","No entiendo","Enojado",
+"hoy 12 de diciembre salio campeón river malisimo, igual ya dijiste q sos de boca, pero unos delincuentes, la verdad cada dia me pongo a pensar lo q hablamos cuando nos vimos, y ns por la expresiónes o porque q me estas pelotudeando, la verdad no entiendo a donde queres llegar, igual no haces nada vos, pero bueno no se porque te cuesta cortarme el rostro, re cagona, te amo una banda igual y no lo entendes.",
+"Me sobran preguntas y me faltan respuestas; lo difícil es aprender a convivir con lo que no entiendo."],
+["13/12/2026","Mirarte de lejos","Cansado y pensativo",
+"hoy me meti a tu story de tiktok, por enfermo, la verdad vas a pensar q doy fan, la verdad que si, pero creo que justamente me queres para eso, queres q este atrás tuyo para alimentarte el ego o ns, creo que es mi mente que piensa de mas, que trata de entender todo, y no hay explicación, anda a saber de todas las cosas q me dijiste cual será verdad y cual mentira, ya no se que creer, lo unico que se es que te amo y vos ya ni siquiera lo haces.",
+"A veces miro desde lejos buscando entender, cuando quizás lo que necesito es dejar de imaginar respuestas."],
+["14/12/2026","Se acerca el 18","No sé",
+"hoy arranca una semana complicada donde cada vez se acerca mas el 18 la verdad no tengo los recursos para invitarte al cine, pero lo voy a conseguir chambeando total gastar en vos, para mi no es nada, igual a todo esto pienso en q me vas a decir que si, pero probablemente me rechaces la verdad, cada dia siento que te olvidas mas de mi, y esta bien, ns como pensaras o que pensas, que crees que esta bien o mal, qsy te amo todo el tiempo y te extraño.",
+"Hacía cuentas, juntaba ilusión y soñaba con una salida que todavía no sabía si iba a suceder."],
+["15/12/2026","Aceptando","Me da igual",
+"hoy martes creo que ya estoy aceptando que no vas a volver, o no se, si me chocan muchos tus recuerdos, pero que lindo seria estar con vos, ya me voy acostumbrando a no molestarte creo, hoy comparti un tik tok de la canción one way, me hizo acordar a vos, espero salir del bucle, nada te amo y te extraño, que sea lo que dios quiera y que dios quiera que me digas que si al ir al cine.",
+"Estoy intentando acostumbrarme a tu ausencia, aunque una parte de mí todavía le pide al destino que nos cruce."],
+["16/12/2026","Las calles que me recuerdan a vos","Contento",
+"hoy es miercoles no se como andaras vos espero que bien, la verdad, hoy fui al gym te pense, pensé como preguntarte para ir al cine o comer algo, ns cual opción decirte, hoy trabaje para poder tener plata y sacarte al cine, pasamos por la calle espejo y libertador, me hizo acordar todas las veces, que fui a la casa de tu papa o estuve en la parada del kiosco ese, cuando fuimos al portho y me sacaste la foto esa y me subiste, te daba ternura, JSJDJD y ahora te doy asco peor bueno, le conte a mi papa que te iba a invitar al cine, iba a tratar pero bueno, realmente estoy dando todo por algo que probablemente en tus ojos ya no exista mas, pero bueno te amo y te extraño",
+"Hay calles que para cualquiera son solo calles; para mí guardan fotos, risas y momentos con vos."],
+["17/12/2026","Mañana","Bien",
+"hoy es jueves, espero q hayas tenido un buen dia, cada dia se menos de vos, va en realidad nada, sinceramente todavia no tengo la plata, pero mañana voy a tenerla, te voy a hablar a primera hora, igual yo me imagino que probablemente vas a tener algo y me vas a decir que no, mas que nada porque no queres verme, te extraño todos los dias, hoy me di cuenta que no soy tan malo estacionando creo, bueno ns, espero aprender por vos sinceramente, quiero que estes conmigo en el momento de sacar el carnet, pero bueno creo que no se va a poder, te amo y cuidate.",
+"Mañana podía traer una respuesta, pero hoy todavía me quedaba la ilusión de compartir algo con vos."],
+["18/12/2026","Un día difícil","Triste y enojado",
+"hoy es viernes fui a lo de la cristi, efectivamente me dijiste que no pense que podria haber una posibilidad de que vayamos capaz lo arruine, capaz no, no se, la verdad hoy peleamos de vuelta, ya estoy cansado sinceramente quiero que volvamos a estar como antes, aun que es imposible, la verdad te amo una banda y no te importa o si, no se la verdad.",
+"A veces la esperanza también duele, sobre todo cuando la respuesta no es la que uno soñaba."],
+["19/12/2026","Todavía creo en nosotros","Triste",
+"hoy seguimos peleando, estoy dando todo pia, aun que ya se q tenes que sanar vos, pero es imposible que sanes quiero ayudarte, me pelie con mi familia por vos, literalmente acabo de discutir, porque me dicen que te supere, que no vas a volver, que pueden saber ellos, estoy muy enojado literalmente, yo si creo que puede haber un nosotros y lucho por eso, y vos probablemente no queres estar mas conmigo por diferentes miedos, y no puedo hacer nada te amo y te extraño.",
+"Aunque no sepamos si existe un nosotros, hoy todavía guardo la esperanza de que algún día podamos encontrarnos desde otro lugar."],
+["20/12/2026","El humo de unos huevos duros","Raro",
+"hoy me levante a comer en la madrugada, y deje unos huevos duros hacerse y me quede dormido, casi mato a toda mi familia JAJSJSJDJ imagínate como 2 horas haciendose unos huevos duros, toda la casa llena de humo, como me hubiera gustado contarte, te extraño, la verdad para mi ya estas conociendo a alguien mas o ns, q haces, estoy luchando contra mi, no sabes lo q te amo enserio, quiero q estes conmigo una vez mas, sabiendo que ya queda poco para q termine al año, sigur tu cuadro colgado, te amo maria pia y te extraño mucho.",
+"Hay cosas que parecen una anécdota para reírse, pero duelen un poquito cuando ya no tenés a quién contárselas."],
+["21/12/2026","Una despedida importante","Triste",
+"hoy fui a comprar ropa, estando con mi familia y es increíble como te busco en cada auto q es parecido al tuyo, hoy sabia q tenias algo en altis, y se que fue muy importante psra vos porque te despedís del deporte que hiciste toda tu vida y debe haber sido un momento muy importante para vos, el cual no estuve, me choca mucho saber como te estás despidiendo de todo lo que haces y de todos, creo que se acerca el momento que siempre te dije que me iba a doler, aun que ya no estemos, y ya no te vea, saber q te vas a ir de la provincia, creo que me va a doler mas que todo pero bueno, es tu decisión y lo que queres, yo siempre te voy a bancar, te amo mucho y espero que hayas tenido una hermosa despedida, con tus seres queridos.",
+"También duele ver de lejos los comienzos y despedidas de alguien a quien todavía querés acompañar."],
+["22/12/2026","Pensando en Navidad","Bien",
+"hoy también sali a comprar ropa y dormi todo el dia, la verdad estoy pensando mucho en decirte feliz navidad o no, ns la verdad la ansiedad, capaz me gana un poco, igual ya estoy mejorando, te amo y te extraño mucho",
+"A veces mejorar también es aprender a esperar antes de dejar que la ansiedad decida por vos."],
+["23/12/2026","Un miércoles de perros","Enojado",
+"hoy me corte el pelo y dormi todo el dia, la verdad no tuve ni tiempo de pensar mucho, aun q siempre te pienso, y pienso como hablarte, como intentar, el porqué estoy enojado porque jugamos el partido de los miercoles y perdimos ash, equipo de perros q me toca pero bueno no pasa nada, te amo cuidate.",
+"Entre un partido perdido y mil pensamientos, siempre terminás apareciendo vos."],
+["24/12/2026","Feliz Navidad","Feliz",
+"hoy 24 la pase bomba fui a comprar a arreglar mi reloj todo, ayude a mi familia con los sanguchitos, mi mama volvio a preguntar, ash la verdad si me pone un poco mal, pero no pasa nada ya lo estoy aceptando, igual hoy te voy a decir feliz navidad, re pesado pero bueno lo voy a intentar, me voy a quedar con todo en la mano pero no pasa nada, te amo",
+"En una noche llena de gente y movimiento, igual había un saludo tuyo que me importaba mucho."],
+["25/12/2026","Una Navidad distinta","No sé",
+"hoy es navidad y nos dijimos feliz navidad y todo bien, qsy paso lo mismo de siempre, igual este dia lo dormí entero, imagínate que lo estoy escribiendo el 26 a la 6 de la mañana, JAJSJD re tramposo pero bueno, te pongo un tema si es muy corto",
+"No fue una Navidad como las de antes, pero por un momento volvimos a compartir un saludo."],
+["26/12/2026","La misma respuesta","Bien",
+"hoy te invite devuelta al cine, y fue la misma respuesta de siempre, igual hablamos un toque, pero bueno, creo que no estas entendiendo que estoy dejando todo, para que nos veamos aun que sea, y otra vez la conversación terminó en lo mismo de siempre, sin responderme, te amo pia cuidate.",
+"Querer encontrarse no siempre alcanza cuando los dos ya no están parados en el mismo lugar."],
+["27/12/2026","Aprendiendo a dejarte ser feliz","Muy bien",
+"hoy es domingo estamos a 4 dias de que termine el año, hoy seguimos hablando, te conte que el balto va a ser papa, unos minis baltitos, me dejaste de hablsr como siempre no pada nada, ya me acostumbre, ests perfecto qsy, ya estamos entrando a la ultima semana drl año y ns si vas a leer completamente todos los dias del mes, estuve pensando en q cada pagina tenga una frase, cuidate, ya creo q estoy aprendiendo a dejsrte ser feliz sin mi, te amo y cuidate.",
+"Quizás quererte también sea aprender, de a poco, a desearte felicidad aunque no sea conmigo."],
+["28/12/2026","Una piletita chiquita","Bien",
+"hoy fue un dia bastante productivo, limpie el parrillero y todo, me fui a comprar unas zapas, me hice una piletita chiquita en mi casa, JAJSJDJ mucho calor, vos tenes una pileta y no voy a ir, q tristeza, no pasa nada, espero que te andes cuidando, ya se termina el año.",
+"Hay días simples que se llenan de recuerdos, incluso cuando uno intenta hacer la suya."],
+["29/12/2026","El último detalle","Re bien",
+"hoy termine de completar el outfit, me compré la musculosa blanca, estoy completo, la verdad muy feliz, ya estoy niñs, ya entendi que no te tengo que molestar mas, te entrego este ultimo detalle, me hubiera gustado escribirtelo a mano, pero bueno no me queres ver y lo entiendo, cuidate niña.",
+"A veces el último detalle no busca una respuesta; solo quiere dejar algo lindo antes de despedirse."],
+["30/12/2026","Me hablaste","Feliz y enojado un poquito",
+"hoy me hablaste, la verdad me pareció muy raro, sinceramente me re alegre, porque me hablaste, pero me ds un poquito de tristeza, que no me eligas, y que sientas que vernos esta mal, igual es entendible, y yo me muero por verte literalmente, pero siento que vos no, y yo te amo mucho, y me duele un poco capaz, que me digas todo el tiempo que esta mal, siento como si verme fuera lo peor para vos, la verdad ns si estás confundida o no, no se que queres de mi, pero estoy dando todo de mi, para estar bien con vos, seguimos hablando igual y me hace re feliz que estes pasando tiempo con tu familia y todo, me alegra que te distraigas.",
+"Un mensaje tuyo puede alegrarme el día y, al mismo tiempo, recordarme cuánto extraño lo que ya no somos."],
+["31/12/2026","El último día del año","Todo junto",
+"hoy es el último dia del año, seguimos hablando, me contaste lo de gimnasia que yo ya sabia, sos crack vos vas a quedar en todo lados que vayas a hacer el deporte que mas amas, y me contaste lo del sushi, que asco, siempre team hamburguesa.\n\nBueno ahora si me pongo serio, maria pia, perdon por todo realmente, no pudimos terminar el año juntos, todo culpa mia, te juro por el dedito que di todo de mi, para intentar demostrarte que te amo, que cada dia que estoy sin vos, me da ansiedad porque no hablo con vos o no puedo hacer que estemos como antes, te juro por dios que lo intente, rece, te trate de invitar, no me interesaba que me rechaces o que me dejaras de hablar, lo iba a volver intentar, con todo el dolor del mundo, no te pude ver una ultima vez, enserio que lo intenté, y no me arrepiento de haberlo intentado, pero me di cuenta que no sirve para nada, porque vos estas decidida y esta perfecto, tenia mil videos guardados, para sanar, para implementar en la relación por si volvíamos, para que volvamos a estar bien, pero bueno, no pudr llegar a nada y lo entiendo, ahora solo me queda respetarte, no molestarte mas, por muchas ganas que tenga de verte, de escribirte o simplemente saber de vos, me pone triste no haberte acompañado en algunas cosas importantes de tu vida, como es que dejes el deporte que tsnto amas, espero que te vaya bien, en el estudio, en todo lo q hagas en especial en tu vida, espero que seas muy feliz, y con todo el amor que me quedo por demostrarte, quiero que sepas que te amo mucho, que sos el amor de mi vida y que te voy a extrañar muchísimo, que tengas exitos, gorda.",
+"Te llevás mis mejores deseos, aunque esta vez me toque quererte desde lejos."]
+];
+
+const book = document.getElementById("book");
+const entries = document.getElementById("entries");
+
+// Crear las 31 páginas del diario
+data.forEach((item, index) => {
+  const page = document.createElement("section");
+  page.className = "page";
+
+  const inside = document.createElement("div");
+  inside.className = "inside";
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent = "DICIEMBRE · " + item[0];
+
+  const title = document.createElement("h2");
+  title.textContent = item[1];
+
+  const mood = document.createElement("div");
+  mood.className = "mood";
+  mood.textContent = "Cómo me sentí: " + item[2];
+
+  const entry = document.createElement("div");
+  entry.className = "entry";
+  entry.textContent = item[3];
+
+  const quote = document.createElement("div");
+  quote.className = "quote";
+
+  const quoteTitle = document.createElement("b");
+  quoteTitle.textContent = "✦ FRASE DEL DÍA ✦";
+
+  const quoteText = document.createElement("span");
+  quoteText.textContent = item[4];
+
+  quote.append(quoteTitle, quoteText);
+
+  const footer = document.createElement("div");
+  footer.className = "footer";
+  footer.textContent = "31 DÍAS PENSANDO EN VOS · " + (index + 1) + "/31";
+
+  inside.append(meta, title, mood, entry, quote, footer);
+  page.appendChild(inside);
+  entries.appendChild(page);
+});
+
+// Penúltima página: foto
+const photoPage = document.createElement("section");
+photoPage.className = "page photo-page";
+photoPage.innerHTML = `
+  <div class="inside">
+    <div class="meta">UN ÚLTIMO RECUERDO</div>
+    <h2>Nosotros ❤️</h2>
+    <img src="foto-final.webp" alt="Una foto juntos">
+    <p class="photo-caption">
+      Una foto más para guardar entre tantos recuerdos.
+    </p>
+    <div class="footer">31 DÍAS PENSANDO EN VOS</div>
+  </div>
+`;
+book.appendChild(photoPage);
+
+// Última página: despedida
+const closingPage = document.createElement("section");
+closingPage.className = "page closing";
+closingPage.innerHTML = `
+  <div>
+    <div style="font-size:35px">✦ ❦ ✦</div>
+    <h2>Espero que tengas una feliz 2027</h2>
+    <p>
+      Que este año te encuentre feliz,
+      cumpliendo tus sueños y disfrutando
+      de cada cosa que te haga bien.
+    </p>
+    <p>Te deseo lo mejor, siempre.</p>
+    <div style="font-size:35px;margin-top:30px">♥</div>
+    <p>Con mucho cariño.</p>
+    <div class="eyebrow">FIN</div>
+  </div>
+`;
+book.appendChild(closingPage);
+
+// Orden de todas las páginas
+const pages = [
+  document.querySelector(".cover"),
+  ...document.querySelectorAll("#entries .page"),
+  photoPage,
+  closingPage
+];
+
+let current = 0;
+
+function updateBook() {
+  pages.forEach((page, index) => {
+    page.classList.toggle("flipped", index < current);
+    page.style.zIndex = index < current
+      ? index + 1
+      : pages.length - index;
+  });
+
+  document.getElementById("counter").textContent =
+    current === 0 ? "Portada" :
+    current === 32 ? "Último recuerdo" :
+    current === 33 ? "Final del libro" :
+    `Día ${current} de 31`;
+
+  document.getElementById("prev").disabled = current === 0;
+  document.getElementById("next").disabled = current === pages.length - 1;
+}
+
+document.getElementById("next").onclick = () => {
+  if (current < pages.length - 1) {
+    current++;
+    updateBook();
+  }
+};
+
+document.getElementById("prev").onclick = () => {
+  if (current > 0) {
+    current--;
+    updateBook();
+  }
+};
+
+document.addEventListener("keydown", event => {
+  if (event.key === "ArrowRight") document.getElementById("next").click();
+  if (event.key === "ArrowLeft") document.getElementById("prev").click();
+});
+
+let touchStartX = 0;
+
+book.addEventListener("touchstart", event => {
+  touchStartX = event.changedTouches[0].screenX;
+}, { passive: true });
+
+book.addEventListener("touchend", event => {
+  const difference = event.changedTouches[0].screenX - touchStartX;
+  if (difference < -50) document.getElementById("next").click();
+  if (difference > 50) document.getElementById("prev").click();
+}, { passive: true });
+
+updateBook();
+</script>
+</body>
+</html>
